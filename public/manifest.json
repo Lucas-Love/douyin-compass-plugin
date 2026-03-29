@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "抖音罗盘数据助手",
+  "version": "1.0.0",
+  "description": "抖音罗盘直播间数据抓取、导出Excel及AI智能分析",
+  "permissions": ["activeTab", "scripting", "downloads", "webRequest"],
+  "host_permissions": [
+    "https://compass.jinritemai.com/*",
+    "https://*.jinritemai.com/*",
+    "https://api.bltcy.ai/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "抖音罗盘数据助手"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://compass.jinritemai.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
